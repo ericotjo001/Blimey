@@ -1,0 +1,14 @@
+pythonemb/*
+!pythonemb/README.txt
+pyembx/*
+!pyembx/README.txt
+states/*
+!states/README.txt
+__pycache__/
+*.pyc
+Blimey*.app/
+Blimey*.desktop
+Blimey*.sh
+Blimey*.bat
+Blimey*.pyw
+Blimey*.lnk

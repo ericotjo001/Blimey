@@ -1,0 +1,39 @@
+# On every push to main: read VERSION from src/blimey/__init__.py. If release Blimey-<VERSION>
+# does not exist yet, build Blimey-<VERSION>.zip (extracts to a Blimey-<VERSION>/ folder,
+# without dev files) and publish it, with that version's CHANGELOG.md section as the notes.
+# The README must show the same version, or the run fails.
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          VER=$(sed -n 's/^VERSION = "\(v-[0-9]*-[0-9]*\)"$/\1/p' src/blimey/__init__.py)
+          test -n "$VER" || { echo "VERSION not found"; exit 1; }
+          grep -q "Blimey <sub>$VER</sub>" README.md || { echo "README does not show $VER"; exit 1; }
+          TAG="Blimey-$VER"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG exists"; exit 0; fi
+          python3 -m compileall -q src >/dev/null
+          NAME="Blimey-$VER"
+          mkdir -p build/$NAME
+          git archive HEAD | tar -x -C build/$NAME
+          cd build/$NAME
+          rm -rf .github CLAUDE.md .gitignore .gitattributes
+          cd ..
+          zip -qrX "$NAME.zip" "$NAME"
+          cd ..
+          awk -v ver="## $VER" '$0 == ver {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
+          test -s notes.md || echo "See CHANGELOG.md." > notes.md
+          gh release create "$TAG" "build/$NAME.zip" --target "$GITHUB_SHA" \
+            --title "Blimey $VER" --notes-file notes.md
