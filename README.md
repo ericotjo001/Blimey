@@ -18,6 +18,20 @@
 
 ---
 
+## Quick overview
+
+Blimey is for you if you:
+
+- **Want to avoid installing into the system.** Many installers need admin rights and spread
+  files across the system. Blimey is one folder you put wherever you like.
+- **Have no admin access but still need an editor**, e.g. on a work laptop or a locked-down
+  server. Setup needs no admin rights and can even download its own portable Python.
+- **Want several Sublime-like editors side by side**, for whatever reason (work vs. personal,
+  one per project, different Python engines). Each labelled copy (`Blimey-00`, `Blimey-work`, …)
+  is fully independent.
+- **Want a local AI code assistant.** The built-in Ollama assistant chats about your project and
+  can edit its files, all running on your own machine.
+
 > [!WARNING]
 > **Blimey is a work in progress.** It is a personal project, not a finished product.
 > It is usable day to day on Windows, but macOS and Linux have had much less real-world
