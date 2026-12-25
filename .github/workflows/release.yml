@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          VER=$(sed -n 's/^VERSION = "\(v-[0-9]*-[0-9]*\)"$/\1/p' src/blimey/__init__.py)
+          VER=$(sed -n 's/^VERSION = "\(v-[0-9]*-[0-9]*\)".*/\1/p' src/blimey/__init__.py)
           test -n "$VER" || { echo "VERSION not found"; exit 1; }
           grep -q "Blimey <sub>$VER</sub>" README.md || { echo "README does not show $VER"; exit 1; }
           TAG="Blimey-$VER"
